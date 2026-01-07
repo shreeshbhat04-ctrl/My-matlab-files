@@ -1,0 +1,16 @@
+clc;clear;
+n=7;k=4;
+data=[1 0 0 1];
+g=[1 1 0 1];
+parmat=cyclgen(n,g);
+t=syndtable(parmat);
+encdata=encode(data,n,k,'cyclic/binary',g);
+disp(['transmited code:',num2str(encdata)]);
+encdata(4)=~encdata(4);
+disp(['error code:',num2str(encdata)]);
+syndrome=mod(encdata*parmat',2);
+disp(['syndrome:',num2str(syndrome)]);
+errorpat=t(bi2de(syndrome,'left-msb')+1,:);
+disp(['errorpat:',num2str(errorpat)]);
+cordata=mod(encdata+errorpat,2);
+disp(cordata);
